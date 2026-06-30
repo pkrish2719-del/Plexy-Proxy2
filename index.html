@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlexyProxy — Unblocked Games</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a14; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3d; border-radius: 3px; }
+  input:focus, select:focus { outline: none; border-color: #e87d2f !important; }
+  button { cursor: pointer; transition: all 0.2s ease; font-family: inherit; }
+  button:hover { filter: brightness(1.15); }
+
+  body {
+    background: linear-gradient(180deg, #0a0a14 0%, #0f0f1e 50%, #0a0a14 100%);
+    color: #e8e6e3;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 40px; }
+
+  /* Header */
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 28px 0 20px; flex-wrap: wrap; gap: 16px; }
+  .logo-row { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, #e87d2f, #7b2ff7);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(232,125,47,0.3);
+    font-size: 22px;
+  }
+  .logo-text { font-size: 26px; font-weight: 800; letter-spacing: 0.08em; color: #e8e6e3; line-height: 1.1; }
+  .logo-accent { color: #e87d2f; }
+  .tagline { font-size: 12px; color: #7b6b8a; margin-top: 2px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; }
+  .edit-toggle {
+    padding: 8px 18px; border-radius: 8px; border: 1px solid rgba(232,125,47,0.3);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
+    background: rgba(232,125,47,0.15); color: #e87d2f;
+  }
+  .edit-toggle.active { background: #e87d2f; color: #0a0a14; }
+
+  /* Decorative */
+  .decor-line { display: flex; align-items: center; gap: 12px; margin: 0 0 24px; }
+  .decor-line-inner { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #7b2ff733, transparent); }
+  .decor-diamond { color: #7b2ff7; font-size: 8px; }
+
+  /* Controls */
+  .controls { margin-bottom: 24px; }
+  .search-wrap { position: relative; margin-bottom: 14px; }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #555; font-size: 16px; }
+  .search-input {
+    width: 100%; padding: 12px 16px 12px 40px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; color: #e8e6e3; font-size: 14px; font-family: inherit;
+  }
+  .cat-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cat-btn {
+    padding: 6px 14px; border-radius: 20px; border: none;
+    font-size: 12px; letter-spacing: 0.02em;
+    background: rgba(255,255,255,0.05); color: #888; font-weight: 500;
+  }
+  .cat-btn.active { background: #e87d2f; color: #0a0a14; font-weight: 700; }
+
+  /* Edit bar */
+  .edit-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .add-btn {
+    padding: 8px 20px; background: #e87d2f; color: #0a0a14;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 700;
+  }
+  .reset-btn {
+    padding: 8px 20px; background: rgba(255,255,255,0.06); color: #888;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 13px; font-weight: 500;
+  }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+
+  /* Cards */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card {
+    background: rgba(255,255,255,0.03); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeIn 0.4s ease both;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.04);
+  }
+  .card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(232,125,47,0.2), 0 0 0 1px rgba(232,125,47,0.3);
+  }
+  .card-accent { height: 3px; width: 100%; }
+  .card-body { padding: 22px 18px 14px; flex: 1; }
+  .card-icon { font-size: 36px; margin-bottom: 10px; }
+  .card-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; color: #e8e6e3; line-height: 1.3; }
+  .card-cat {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    border: 1px solid; padding: 3px 8px; border-radius: 4px; display: inline-block;
+  }
+  .card-actions { padding: 0 18px 18px; display: flex; gap: 8px; }
+  .play-btn {
+    flex: 1; padding: 9px 0; border: 1px solid rgba(232,125,47,0.3); border-radius: 8px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.03em;
+    background: rgba(232,125,47,0.15); color: #e87d2f;
+  }
+  .play-btn:hover { background: #e87d2f; color: #0a0a14; }
+  .card-edit-btn {
+    flex: 1; padding: 8px 0; background: rgba(123,47,247,0.15); color: #a875ff;
+    border: 1px solid rgba(123,47,247,0.3); border-radius: 8px; font-size: 12px; font-weight: 600;
+  }
+  .card-delete-btn {
+    flex: 1; padding: 8px 0; background: rgba(255,68,102,0.1); color: #ff4466;
+    border: 1px solid rgba(255,68,102,0.2); border-radius: 8px; font-size: 12px; font-weight: 600;
+  }
+
+  /* Play view */
+  .play-header { display: flex; align-items: center; gap: 16px; padding: 24px 0 16px; }
+  .back-btn {
+    padding: 8px 16px; background: rgba(255,255,255,0.06); color: #e8e6e3;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 13px; font-weight: 600;
+  }
+  .play-title { font-size: 20px; font-weight: 700; }
+  .game-frame {
+    width: 100%; height: 75vh; border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08); background: #000;
+  }
+  .game-frame iframe { width: 100%; height: 100%; border: none; }
+  .no-url {
+    height: 100%; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; color: #555;
+  }
+  .no-url span { font-size: 48px; }
+  .no-url p { margin-top: 16px; color: #aaa; font-size: 14px; }
+
+  /* Form */
+  .form-overlay {
+    background: rgba(10,10,20,0.85); border: 1px solid rgba(232,125,47,0.15);
+    border-radius: 16px; padding: 24px; margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .form-card { max-width: 440px; }
+  .form-title { font-size: 18px; font-weight: 700; margin: 0 0 18px; color: #e87d2f; }
+  .form-group { margin-bottom: 12px; }
+  .form-label {
+    display: block; font-size: 12px; font-weight: 600; color: #888;
+    margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .form-input {
+    width: 100%; padding: 10px 14px; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 8px;
+    color: #e8e6e3; font-size: 14px; font-family: inherit;
+  }
+  .form-save-btn {
+    padding: 10px 24px; background: #e87d2f; color: #0a0a14;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 700;
+  }
+  .form-cancel-btn {
+    padding: 10px 24px; background: transparent; color: #888;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; font-size: 13px; font-weight: 500;
+  }
+  .form-btns { display: flex; gap: 10px; margin-top: 16px; }
+
+  /* Footer */
+  .footer { margin-top: 48px; text-align: center; }
+  .footer-line { height: 1px; background: linear-gradient(90deg, transparent, #7b2ff733, transparent); margin-bottom: 16px; }
+  .footer-text { font-size: 11px; color: #444; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500; }
+
+  .empty-msg { color: #666; grid-column: 1/-1; text-align: center; padding: 40px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="container" id="app">
+  <!-- MAIN VIEW -->
+  <div id="main-view">
+    <header class="header">
+      <div class="logo-row">
+        <div class="logo-mark">⚔</div>
+        <div>
+          <h1 class="logo-text">PLEXY<span class="logo-accent">PROXY</span></h1>
+          <p class="tagline">Unblocked Games — Return by Play</p>
+        </div>
+      </div>
+      <button class="edit-toggle" id="edit-toggle" onclick="toggleEdit()">✎ Edit Site</button>
+    </header>
+
+    <div class="decor-line">
+      <div class="decor-line-inner"></div>
+      <div class="decor-diamond">◆</div>
+      <div class="decor-line-inner"></div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" class="search-input" placeholder="Search games..." id="search" oninput="renderGrid()">
+      </div>
+      <div class="cat-row" id="cat-row"></div>
+    </div>
+
+    <div class="edit-bar hidden" id="edit-bar">
+      <button class="add-btn" onclick="openForm(null)">+ Add Game</button>
+      <button class="reset-btn" onclick="resetGames()">↻ Reset to Default</button>
+    </div>
+
+    <div class="form-overlay hidden" id="game-form">
+      <div class="form-card">
+        <h3 class="form-title" id="form-title">Add New Game</h3>
+        <div class="form-group">
+          <label class="form-label">Icon (emoji)</label>
+          <input class="form-input" id="f-icon" value="🎮">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input class="form-input" id="f-title" placeholder="Game name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Embed URL</label>
+          <input class="form-input" id="f-url" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-input" id="f-category"></select>
+        </div>
+        <div class="form-btns">
+          <button class="form-save-btn" onclick="saveForm()">Save</button>
+          <button class="form-cancel-btn" onclick="closeForm()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer class="footer">
+      <div class="footer-line"></div>
+      <p class="footer-text" id="footer-text">PLEXYPROXY</p>
+    </footer>
+  </div>
+
+  <!-- PLAY VIEW -->
+  <div id="play-view" class="hidden">
+    <div class="play-header">
+      <button class="back-btn" onclick="closePlay()">← Back to Games</button>
+      <h2 class="play-title" id="play-title"></h2>
+    </div>
+    <div class="game-frame" id="game-frame"></div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_GAMES = [
+  { id: "1", title: "Basketball Stars", url: "https://www.crazygames.com/embed/basketball-stars", category: "Sports", icon: "🏀" },
+  { id: "2", title: "Tag 1 2 3 4", url: "", category: "Action", icon: "🏃" },
+  { id: "3", title: "Bus Simulator", url: "https://www.crazygames.com/embed/bus-simulator-ultimate-ride", category: "Simulation", icon: "🚌" },
+  { id: "4", title: "Rocket Goal IO", url: "", category: "Sports", icon: "🚀" },
+  { id: "5", title: "Mad Pursuit", url: "", category: "Racing", icon: "🏎️" },
+  { id: "6", title: "Forest Survival", url: "", category: "Survival", icon: "🌲" },
+  { id: "7", title: "Granny", url: "", category: "Horror", icon: "👵" },
+  { id: "8", title: "Shrek Escape", url: "", category: "Adventure", icon: "🟢" },
+];
+
+const CATEGORIES = ["All","Sports","Action","Racing","Simulation","Survival","Horror","Adventure","Puzzle","Strategy"];
+const CAT_COLORS = {
+  Sports:"#e87d2f", Action:"#ff4466", Racing:"#44bbff", Simulation:"#44dd88",
+  Survival:"#88aa33", Horror:"#aa44cc", Adventure:"#ffbb33", Puzzle:"#ff66aa", Strategy:"#6688ff"
+};
+
+let games = [];
+let editMode = false;
+let activeCategory = "All";
+let editingId = null;
+
+// Load
+function load() {
+  try {
+    const saved = localStorage.getItem("plexy-games");
+    if (saved) { games = JSON.parse(saved); } else { games = JSON.parse(JSON.stringify(DEFAULT_GAMES)); }
+  } catch { games = JSON.parse(JSON.stringify(DEFAULT_GAMES)); }
+}
+
+function save() {
+  localStorage.setItem("plexy-games", JSON.stringify(games));
+}
+
+// Categories
+function renderCats() {
+  const row = document.getElementById("cat-row");
+  row.innerHTML = CATEGORIES.map(c =>
+    `<button class="cat-btn ${activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+  ).join("");
+}
+function setCategory(c) { activeCategory = c; renderCats(); renderGrid(); }
+
+// Grid
+function renderGrid() {
+  const search = document.getElementById("search").value.toLowerCase();
+  const filtered = games.filter(g => {
+    const ms = g.title.toLowerCase().includes(search);
+    const mc = activeCategory === "All" || g.category === activeCategory;
+    return ms && mc;
+  });
+
+  const grid = document.getElementById("grid");
+  if (filtered.length === 0) {
+    grid.innerHTML = `<p class="empty-msg">No games found. ${editMode ? "Add one!" : "Try a different search."}</p>`;
+  } else {
+    grid.innerHTML = filtered.map((g, i) => {
+      const cc = CAT_COLORS[g.category] || "#e87d2f";
+      const actions = editMode
+        ? `<button class="card-edit-btn" onclick="openForm('${g.id}')">Edit</button>
+           <button class="card-delete-btn" onclick="deleteGame('${g.id}')">Delete</button>`
+        : `<button class="play-btn" onclick="playGame('${g.id}')">▶ Play</button>`;
+      return `
+        <div class="card" style="animation-delay:${i * 0.06}s">
+          <div class="card-accent" style="background:linear-gradient(90deg,${cc},transparent)"></div>
+          <div class="card-body">
+            <div class="card-icon">${g.icon}</div>
+            <h3 class="card-title">${g.title}</h3>
+            <span class="card-cat" style="color:${cc};border-color:${cc}44">${g.category}</span>
+          </div>
+          <div class="card-actions">${actions}</div>
+        </div>`;
+    }).join("");
+  }
+  document.getElementById("footer-text").textContent = `PLEXYPROXY — ${games.length} games loaded`;
+}
+
+// Edit mode
+function toggleEdit() {
+  editMode = !editMode;
+  const btn = document.getElementById("edit-toggle");
+  btn.textContent = editMode ? "✓ Done Editing" : "✎ Edit Site";
+  btn.className = editMode ? "edit-toggle active" : "edit-toggle";
+  document.getElementById("edit-bar").classList.toggle("hidden", !editMode);
+  closeForm();
+  renderGrid();
+}
+
+// Form
+function openForm(id) {
+  editingId = id;
+  const form = document.getElementById("game-form");
+  form.classList.remove("hidden");
+  if (id) {
+    const g = games.find(x => x.id === id);
+    document.getElementById("form-title").textContent = "Edit Game";
+    document.getElementById("f-icon").value = g.icon;
+    document.getElementById("f-title").value = g.title;
+    document.getElementById("f-url").value = g.url;
+    document.getElementById("f-category").value = g.category;
+  } else {
+    document.getElementById("form-title").textContent = "Add New Game";
+    document.getElementById("f-icon").value = "🎮";
+    document.getElementById("f-title").value = "";
+    document.getElementById("f-url").value = "";
+    document.getElementById("f-category").value = "Action";
+  }
+}
+function closeForm() {
+  document.getElementById("game-form").classList.add("hidden");
+  editingId = null;
+}
+function saveForm() {
+  const title = document.getElementById("f-title").value.trim();
+  if (!title) return;
+  const data = {
+    icon: document.getElementById("f-icon").value || "🎮",
+    title,
+    url: document.getElementById("f-url").value.trim(),
+    category: document.getElementById("f-category").value,
+  };
+  if (editingId) {
+    const g = games.find(x => x.id === editingId);
+    Object.assign(g, data);
+  } else {
+    games.push({ ...data, id: Date.now().toString() });
+  }
+  save(); closeForm(); renderGrid();
+}
+
+// Delete / Reset
+function deleteGame(id) { games = games.filter(g => g.id !== id); save(); renderGrid(); }
+function resetGames() { games = JSON.parse(JSON.stringify(DEFAULT_GAMES)); save(); renderGrid(); }
+
+// Play
+function playGame(id) {
+  const g = games.find(x => x.id === id);
+  document.getElementById("main-view").classList.add("hidden");
+  document.getElementById("play-view").classList.remove("hidden");
+  document.getElementById("play-title").textContent = g.title;
+  const frame = document.getElementById("game-frame");
+  if (g.url) {
+    frame.innerHTML = `<iframe src="${g.url}" allowfullscreen title="${g.title}" style="width:100%;height:100%;border:none"></iframe>`;
+  } else {
+    frame.innerHTML = `<div class="no-url"><span>${g.icon}</span><p>No game URL set yet. Edit this game to add one.</p></div>`;
+  }
+}
+function closePlay() {
+  document.getElementById("play-view").classList.add("hidden");
+  document.getElementById("main-view").classList.remove("hidden");
+  document.getElementById("game-frame").innerHTML = "";
+}
+
+// Init
+function init() {
+  load();
+  // Populate category select
+  const sel = document.getElementById("f-category");
+  sel.innerHTML = CATEGORIES.filter(c => c !== "All").map(c => `<option value="${c}">${c}</option>`).join("");
+  renderCats();
+  renderGrid();
+}
+init();
+</script>
+</body>
+</html>
